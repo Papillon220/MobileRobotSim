@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const MRS = window.MRS;
-  MRS.VERSION = 'V1.13'; // Programmversion (Kopfzeile und Demo-Anzeigen werden beim Start daraus gesetzt)
+  MRS.VERSION = 'V1.14'; // Programmversion (Kopfzeile und Demo-Anzeigen werden beim Start daraus gesetzt)
   const TABS = { plan: MRS.PlanningTab, teleop: MRS.TeleopTab, slam: MRS.SlamTab, follow: MRS.FollowTab, robkit: MRS.RobkitTab };
   let current = 'teleop';
 
@@ -65,7 +65,16 @@
     let tab = 'teleop';
     try { tab = localStorage.getItem('mrs-tab') || 'teleop'; } catch (e) { /* ignorieren */ }
     current = tab in TABS ? tab : 'teleop';
+    // Link-Parameter ?demo (Labor-Übersicht): ?demo bzw. ?demo=buero = Rundfahrt Bürogebäude (SLAM), ?demo=dhbw = Schriftzug DHBW
+    const q = new URLSearchParams(location.search);
+    const demo = q.has('demo') ? (q.get('demo') === 'dhbw' ? 'teleop' : 'slam') : null;
+    if (demo) {
+      current = demo;
+      q.delete('demo'); // nach dem Beenden bzw. Neuladen wieder die normale Seite
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    }
     applyTheme(t || 'auto');
+    if (demo) TABS[demo].startDemo();
     document.getElementById('themeBtn').addEventListener('click', () => {
       const cur = document.documentElement.dataset.theme || 'auto';
       const next = THEMES[(THEMES.findIndex((x) => x[0] === cur) + 1) % THEMES.length][0];

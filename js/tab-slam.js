@@ -560,6 +560,7 @@
 
   MRS.SlamTab = {
     init,
+    startDemo, // Start über den Link-Parameter ?demo (main.js)
     // helle/dunkle Darstellung: Kartenbilder neu erzeugen
     onTheme() {
       for (const o of Object.values(S.worlds)) o.img = MRS.renderMapImage(o.world, null);

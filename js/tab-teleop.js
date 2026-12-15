@@ -559,6 +559,7 @@
 
   MRS.TeleopTab = {
     init,
+    startDemo, // Start über den Link-Parameter ?demo (main.js)
     setActive(a) {
       S.active = a;
       S.keys.clear(); updateKeypad();

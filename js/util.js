@@ -146,7 +146,12 @@
   MRS.enterDemo = function (el, onExit, speed) {
     const st = { active: true, wake: null };
     const hint = el.querySelector('.demo-exit');
+    const hintText = hint ? hint.textContent : '';
     let bar = null, barTimer = 0;
+    const goFull = () => {
+      el.removeEventListener('pointerdown', goFull, true);
+      if (st.active && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+    };
     // Autorenangaben aus dem Seitenkopf auch im Vollbild – als eigene Kopfzeile über der Ansicht
     const author = document.querySelector('.app-header .author');
     const badge = author ? author.cloneNode(true) : null;
@@ -190,7 +195,8 @@
       el.removeEventListener('dblclick', st.exit);
       if (bar) { el.removeEventListener('mousemove', showBar); bar.remove(); clearTimeout(barTimer); el.classList.remove('demo-pointer'); }
       clearTimeout(st.timer);
-      if (hint) hint.classList.remove('show');
+      if (hint) { hint.classList.remove('show'); hint.textContent = hintText; }
+      el.removeEventListener('pointerdown', goFull, true);
       if (badge) badge.remove();
       el.classList.remove('demo');
       document.body.classList.remove('demo-active');
@@ -203,7 +209,18 @@
     document.addEventListener('fullscreenchange', onFs);
     window.addEventListener('keydown', onKey, true);
     el.addEventListener('dblclick', st.exit);
-    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    // Ohne Benutzergeste (Start über den Link-Parameter ?demo) lehnt der Browser das Vollbild ab:
+    // Demo läuft dann im Fenster, der erste Klick in die Demo schaltet auf Vollbild.
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {
+      if (!st.active) return;
+      el.addEventListener('pointerdown', goFull, true);
+      if (hint) {
+        hint.textContent = 'Klick schaltet auf Vollbild · ' + hintText;
+        hint.classList.add('show');
+        clearTimeout(st.timer);
+        st.timer = setTimeout(() => hint.classList.remove('show'), 8000);
+      }
+    });
     // Bildschirm nicht abschalten lassen (sofern vom Browser unterstützt)
     if (navigator.wakeLock) navigator.wakeLock.request('screen').then((l) => { if (st.active) st.wake = l; else l.release(); }).catch(() => {});
     if (hint) { hint.classList.add('show'); st.timer = setTimeout(() => hint.classList.remove('show'), 4000); }

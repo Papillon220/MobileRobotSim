@@ -18,6 +18,8 @@ Oben rechts schaltet *◐ Auto / ☀ Hell / ☾ Dunkel* die Darstellung aller Re
 
 `index.html` im Browser öffnen (Chrome, Edge, Firefox). Keine Installation, keine Internetverbindung nötig.
 
+**Demo per Link:** `index.html?demo` (bzw. `?demo=buero`) startet die Demo *Bürogebäude* im Reiter Lidar SLAM, `index.html?demo=dhbw` den Schriftzug *DHBW* im Reiter Manuelle Steuerung – direkt nach dem Laden, z. B. aus der Übersicht *RobotikLabor*. Ohne Mausklick erlaubt der Browser kein Vollbild; die Demo läuft dann im Fenster, der erste Klick schaltet auf Vollbild.
+
 Für die Bluetooth-Verbindung im Reiter *ROBKIT1 Control* braucht der Browser Web Bluetooth (Chrome oder Edge) und HTTPS bzw. `http://localhost` – also die Online-Version oder einen lokalen Webserver (z. B. `python -m http.server` im Projektordner). Die Simulation des Roboters funktioniert auch direkt aus der Datei. Für die Co-Simulation in MATLAB `robkit_sim_mode('cosim')` ausführen, `robkit_SimMdl` starten und im Unterreiter *Co-Simulation* „▶ Co-Simulation starten“ wählen.
 
 Die MATLAB-Skripte `mobRob_planningAlgorithms.m` und `mobRob_Lidar.m` sind die zugehörigen Referenzimplementierungen.
