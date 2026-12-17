@@ -10,7 +10,30 @@
 <body>
   <header class="app-header">
     <div class="brand">
-      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="7" y="4" width="18" height="4" rx="1.5" fill="currentColor"/><rect x="7" y="24" width="18" height="4" rx="1.5" fill="currentColor"/><circle cx="16" cy="16" r="10" fill="#2a78d6"/><path d="M23 16 L13 10.5 L13 21.5 Z" fill="#fff"/></svg>
+      <span class="dhbw-logo">
+        <span class="dhbw-full">
+          <img class="logo-light" src="img/dhbw_primaerlogo.png" width="124" height="32" alt="Duale Hochschule Baden-Württemberg" />
+          <img class="logo-dark" src="img/dhbw_primaerlogo_weiss.png" width="124" height="32" alt="Duale Hochschule Baden-Württemberg" />
+        </span>
+        <span class="dhbw-mark">
+          <img class="logo-light" src="img/dhbw_bildmarke.png" width="33" height="32" alt="Duale Hochschule Baden-Württemberg" />
+          <img class="logo-dark" src="img/dhbw_bildmarke_weiss.png" width="33" height="32" alt="Duale Hochschule Baden-Württemberg" />
+        </span>
+      </span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <svg class="arc-logo" viewBox="0 0 710 285" width="90" height="36" role="img" aria-label="Logo ARC – Automation, Robotics &amp; Control">
+        <!-- ARC-Logo (ARC_Logos.jpeg): Variante 01 im hellen, Variante 03 im dunklen Farbschema – Farben über --arc-line / --arc-blue -->
+        <g fill="none" stroke="var(--arc-line)" stroke-width="7" stroke-linecap="round">
+          <path d="M15 101 H56 M113 101 H144 M555 101 H678" />
+          <circle cx="90" cy="101" r="20" />
+          <rect x="160" y="16" width="390" height="170" rx="15" stroke-width="11" />
+        </g>
+        <path d="M72 101 L53 90 V112 Z M160 101 L141 90 V112 Z M698 101 L676 89 V113 Z" fill="var(--arc-line)" />
+        <path d="M555 101 C668 101 660 264 355 270 C122 274 70 212 90 148" fill="none" stroke="var(--arc-blue)" stroke-width="10" stroke-linecap="round" />
+        <path d="M90 122 L76 152 H104 Z" fill="var(--arc-blue)" />
+        <!-- Schriftzug ARC nach Vorlage nachgezeichnet (R mit offener Rundung) -->
+        <path fill="var(--arc-blue)" fill-rule="evenodd" d="M253.3 55.3 H276.7 L298.3 149.3 H276.9 L272.3 129.3 H234.3 L223.2 149.3 H201 Z M261.7 80 L244.3 111.7 H269 Z M329 55.3 H384 C399.5 55.3 407.5 63 406 76 L403 94 C401 105.5 393 112.5 381.5 114.2 L394.3 149.3 H373.3 L358.5 116 H338.2 L331.5 149.3 H311.5 L321.7 98.3 H372 C378 98.3 383 95 384 90 L386 81 C387 76 384 72.3 378 72.3 H325.7 Z M456.7 55.3 H481.7 C495 55.3 504 60 507 70 L508.3 88.3 H486.7 L487 84 C487.5 77 483 71.7 476 71.7 H459 C450 71.7 444.5 77 443.3 84 L435.5 120 C434 128 439 133.3 448 133.3 H465 C473 133.3 478.5 128 480.5 122 L481.7 116.7 H501.7 L498.5 127 C494.5 141.5 483 149.3 466 149.3 H443.5 C424 149.3 413.5 139.5 416.2 124 L422.7 85 C426 65.5 438.5 55.3 456.7 55.3 Z" />
+      </svg>
       <span>MobileRobotSim</span>
     </div>
     <nav class="tabs" role="tablist">

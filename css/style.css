@@ -472,3 +472,31 @@ details.fold[open] summary { margin-bottom: 6px; }
 .rk-cs-url:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 .rk-cs-url:disabled { opacity: 0.6; }
 .rk-steps { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 5px; font-size: 13px; }
+
+/* ---------- Logos: DHBW-Primärlogo (Corporate Design 2026) | ARC – wie auf der Übersichtsseite ARC-Labor ---------- */
+:root { --arc-line: #142f7c; --arc-blue: #1d9de2; } /* ARC-Logo Variante 01 (hell) */
+:root[data-theme='dark'] { --arc-line: #ffffff; --arc-blue: #2cb2ea; } /* Variante 03 (dunkel) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --arc-line: #ffffff; --arc-blue: #2cb2ea; } }
+.dhbw-logo, .dhbw-logo > span { flex: none; display: flex; }
+.dhbw-logo img { display: block; }
+/* Bei wenig Platz nur die Bildmarke (Styleguide: Favicon-Variante) – Breite je Anwendung unten per @media */
+.dhbw-logo > .dhbw-mark { display: none; }
+.dhbw-logo .logo-dark, :root[data-theme='dark'] .dhbw-logo .logo-light { display: none; }
+:root[data-theme='dark'] .dhbw-logo .logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .dhbw-logo .logo-light { display: none; }
+  :root:not([data-theme='light']) .dhbw-logo .logo-dark { display: block; }
+}
+.brand-sep { flex: none; align-self: stretch; width: 1px; margin: 2px 4px; background: var(--border, var(--line)); }
+.arc-logo { flex: none; display: block; }
+/* Kopfzeile sonst zu breit (Umbruch): Bildmarke statt Primärlogo, engere Abstände */
+@media (max-width: 1799px) {
+  .dhbw-logo > .dhbw-full { display: none; }
+  .dhbw-logo > .dhbw-mark { display: flex; }
+  .brand { gap: 8px; }
+  .brand-sep { margin: 2px; }
+  .arc-logo { width: 75px; height: 30px; }
+}
+@media (min-width: 861px) and (max-width: 1799px) {
+  .app-header { gap: 14px; }
+}
