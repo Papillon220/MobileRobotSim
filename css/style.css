@@ -477,10 +477,10 @@ details.fold[open] summary { margin-bottom: 6px; }
 :root { --arc-line: #142f7c; --arc-blue: #1d9de2; } /* ARC-Logo Variante 01 (hell) */
 :root[data-theme='dark'] { --arc-line: #ffffff; --arc-blue: #2cb2ea; } /* Variante 03 (dunkel) */
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --arc-line: #ffffff; --arc-blue: #2cb2ea; } }
-.dhbw-logo, .dhbw-logo > span { flex: none; display: flex; }
+.dhbw-logo, .arc-link { flex: none; display: flex; border-radius: 4px; }
 .dhbw-logo img { display: block; }
-/* Bei wenig Platz nur die Bildmarke (Styleguide: Favicon-Variante) – Breite je Anwendung unten per @media */
-.dhbw-logo > .dhbw-mark { display: none; }
+.dhbw-logo:hover, .arc-link:hover { opacity: 0.8; }
+.dhbw-logo:focus-visible, .arc-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .dhbw-logo .logo-dark, :root[data-theme='dark'] .dhbw-logo .logo-light { display: none; }
 :root[data-theme='dark'] .dhbw-logo .logo-dark { display: block; }
 @media (prefers-color-scheme: dark) {
@@ -489,14 +489,12 @@ details.fold[open] summary { margin-bottom: 6px; }
 }
 .brand-sep { flex: none; align-self: stretch; width: 1px; margin: 2px 4px; background: var(--border, var(--line)); }
 .arc-logo { flex: none; display: block; }
-/* Kopfzeile sonst zu breit (Umbruch): Bildmarke statt Primärlogo, engere Abstände */
-@media (max-width: 1799px) {
-  .dhbw-logo > .dhbw-full { display: none; }
-  .dhbw-logo > .dhbw-mark { display: flex; }
+/* Kopfzeile sonst zu breit (Umbruch): kleineres ARC-Logo, engere Abstände */
+@media (max-width: 1749px) {
   .brand { gap: 8px; }
   .brand-sep { margin: 2px; }
   .arc-logo { width: 75px; height: 30px; }
 }
-@media (min-width: 861px) and (max-width: 1799px) {
+@media (min-width: 861px) and (max-width: 1749px) {
   .app-header { gap: 14px; }
 }
